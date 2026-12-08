@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://6lrwiq67bxdw"]
+
+[ext_resource type="PackedScene" uid="uid://b5fhtp471aq7s" path="res://player/player.tscn" id="1_c1xox"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xjia2"]
+size = Vector2(1350, 20)
+
+[node name="cooper_test_level" type="Node2D" unique_id=1242937258]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=617994095]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=2115637457]
+position = Vector2(601, 586)
+shape = SubResource("RectangleShape2D_xjia2")
+
+[node name="Player" parent="." unique_id=142204675 instance=ExtResource("1_c1xox")]
+position = Vector2(147, 524)
+max_speed = 260.0
+acceleration = 1800.0
+friction = 2000.0

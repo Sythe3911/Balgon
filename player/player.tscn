@@ -19,3 +19,7 @@ texture = ExtResource("2_g1dw6")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=115413519]
 position_smoothing_enabled = true
+
+[node name="CeilingCheck" type="RayCast2D" parent="." unique_id=815931647]
+rotation = 0.0031569009
+target_position = Vector2(-0.066299155, -44.99995)

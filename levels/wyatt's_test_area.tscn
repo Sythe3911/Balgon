@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cube5wmamk61f"]
 
-[ext_resource type="PackedScene" uid="uid://b5fhtp471aq7s" path="res://player/player.tscn" id="1_lvvsp"]
+[ext_resource type="PackedScene" uid="uid://b5fhtp471aq7s" path="res://player/player.tscn" id="1_2w8hv"]
+[ext_resource type="PackedScene" uid="uid://da231pduc6tjm" path="res://Enemies/Enemy 1/enemy_1.tscn" id="2_6s2lc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wcfm7"]
 size = Vector2(1422, 101)
@@ -19,5 +20,8 @@ scale = Vector2(1.7530713, 1.0091743)
 color = Color(0, 0, 0, 1)
 polygon = PackedVector2Array(488.8592, 410.97272, 897.0651, 409.48215, 1303, 408, 1303.4534, 457.41107, 1304, 517, 490, 512)
 
-[node name="Player" parent="." unique_id=142204675 instance=ExtResource("1_lvvsp")]
+[node name="Player" parent="." unique_id=142204675 instance=ExtResource("1_2w8hv")]
 position = Vector2(544, 373)
+
+[node name="Enemy 1" parent="." unique_id=326823318 instance=ExtResource("2_6s2lc")]
+position = Vector2(791, 179)

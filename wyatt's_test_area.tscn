@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cube5wmamk61f"]
+
+[ext_resource type="PackedScene" uid="uid://b5fhtp471aq7s" path="res://player/player.tscn" id="1_lvvsp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wcfm7"]
+size = Vector2(1422, 101)
+
+[node name="Wyatt\'s Test Area" type="Node2D" unique_id=1305408245]
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=1341971389]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=556900113]
+position = Vector2(1202, 461.5)
+shape = SubResource("RectangleShape2D_wcfm7")
+
+[node name="Polygon2D" type="Polygon2D" parent="Floor/CollisionShape2D" unique_id=539320198]
+position = Vector2(-1571.0049, -466.2431)
+scale = Vector2(1.7530713, 1.0091743)
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(488.8592, 410.97272, 897.0651, 409.48215, 1303, 408, 1303.4534, 457.41107, 1304, 517, 490, 512)
+
+[node name="Player" parent="." unique_id=142204675 instance=ExtResource("1_lvvsp")]
+position = Vector2(544, 373)

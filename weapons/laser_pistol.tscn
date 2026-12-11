@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dt65fe1gwloab"]
+
+[ext_resource type="Script" uid="uid://wstu51cirnwm" path="res://weapons/laser_pistol.gd" id="1_s6l44"]
+[ext_resource type="PackedScene" uid="uid://b8eqmegr4lspi" path="res://weapons/laser_bolt.tscn" id="2_cyqeo"]
+
+[node name="LaserPistol" type="Node2D" unique_id=132627705]
+script = ExtResource("1_s6l44")
+bolt_scene = ExtResource("2_cyqeo")
+tags = Array[StringName]([&"laser", &"ranged", &"single_hit"])
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=254571503]
+offset_top = -3.0
+offset_right = 20.0
+offset_bottom = 3.0
+color = Color(0.38928655, 0.38928664, 0.38928658, 1)
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=260491305]
+position = Vector2(20, 0)

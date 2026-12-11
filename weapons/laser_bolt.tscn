@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://b8eqmegr4lspi"]
+
+[ext_resource type="Script" uid="uid://ioiefscmy7h5" path="res://weapons/laser_bolt.gd" id="1_36h3d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xjia2"]
+size = Vector2(16, 2)
+
+[node name="LaserBolt" type="Area2D" unique_id=1454877355]
+collision_layer = 8
+collision_mask = 5
+script = ExtResource("1_36h3d")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=21982796]
+shape = SubResource("RectangleShape2D_xjia2")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1340510164]
+offset_left = -8.0
+offset_top = -1.0
+offset_right = 8.0
+offset_bottom = 1.0
+color = Color(0.12156863, 0.79607844, 0.7019608, 1)
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=960473593]
+position = Vector2(-8, -1)

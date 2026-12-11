@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://fdu2t8o2c7e6"]
+
+[ext_resource type="Script" uid="uid://c47r0n2hbsyjl" path="res://test/test_dummy.gd" id="1_fn40d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xjia2"]
+size = Vector2(32, 64)
+
+[node name="TestDummy" type="StaticBody2D" unique_id=1579384996]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_fn40d")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1596347414]
+shape = SubResource("RectangleShape2D_xjia2")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=898178922]
+offset_left = -16.0
+offset_top = -32.0
+offset_right = 16.0
+offset_bottom = 32.0
+color = Color(1, 0, 0, 1)

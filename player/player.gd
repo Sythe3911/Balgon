@@ -21,15 +21,21 @@ var default_shape_height: float
 var default_shape_pos_y: float
 var default_sprite_pos_y: float
 
+@export_group("Weapons")
+@export var starting_weapons: Array[PackedScene] = []
+
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var ceiling_check: RayCast2D = get_node_or_null("CeilingCheck")
 @onready var weapon_holder: Node2D = $WeaponHolder
-@onready var weapon: Weapon = $WeaponHolder/LaserPistol
 
 #states
 var is_dashing: bool = false
 var is_crouching: bool = false
+
+var weapons: Array[Weapon] = []
+var current_weapon_index: int = 0
+var weapon: Weapon
 
 var dash_timer: float = 0.0
 var dash_cooldown_timer: float = 0.0
@@ -43,6 +49,9 @@ func _ready() -> void:
 	default_shape_height = capsule.height
 	default_shape_pos_y = collision_shape.position.y
 	default_sprite_pos_y = sprite.position.y
+	for scene in starting_weapons:
+		add_weapon(scene)
+	equip_weapon(0)
 
 func _physics_process(delta: float) -> void:
 	# Update timersi
@@ -113,16 +122,51 @@ func set_crouch(active: bool) -> void:
 	collision_shape.position.y = default_shape_pos_y + (default_shape_height - new_height) / 2.0
 
 func handle_weapon() -> void:
+	if weapon == null:
+		return
+	
 	var mouse_pos := get_global_mouse_position()
 	var aim_dir := (mouse_pos - global_position).normalized()
 
-	weapon_holder.rotation = aim_dir.angle()
-
-	# Flip the gun when aiming left so it isn't upside down
-	if aim_dir.x < 0.0:
-		weapon_holder.scale.y = -1.0
-	else:
-		weapon_holder.scale.y = 1.0
-
+	if not weapon.lock_aim:
+		weapon_holder.rotation = aim_dir.angle()
+		var new_flip := -1.0 if aim_dir.x < 0.0 else 1.0
+		if weapon_holder.scale.y != new_flip:
+			weapon_holder.scale.y = new_flip
+			weapon_holder.reset_physics_interpolation()
+	
 	if Input.is_action_pressed("attack"):
 		weapon.try_attack(aim_dir)
+
+func set_weapon_active(w: Weapon, active: bool) -> void:
+	w.visible = active
+	w.process_mode = Node.PROCESS_MODE_INHERIT if active else Node.PROCESS_MODE_DISABLED
+
+
+func add_weapon(scene: PackedScene) -> void:
+	var new_weapon := scene.instantiate() as Weapon
+	weapon_holder.add_child(new_weapon)
+	weapons.append(new_weapon)
+	set_weapon_active(new_weapon, false)
+
+
+func equip_weapon(index: int) -> void:
+	if weapons.is_empty():
+		return
+	if weapon != null:
+		set_weapon_active(weapon, false)
+	current_weapon_index = index
+	weapon = weapons[index]
+	set_weapon_active(weapon, true)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	# 1. If you have fewer than 2 weapons, or you're mid-swing, stop
+	# 2. If next_weapon was pressed: equip the next one (wrap around)
+	# 3. If prev_weapon was pressed: equip the previous one (wrap around)
+	if weapons.size() < 2 or weapon.lock_aim:
+		return
+	if event.is_action_pressed("next_weapon"):
+		equip_weapon((current_weapon_index + 1) % weapons.size())
+	elif event.is_action_pressed("prev_weapon"):
+		equip_weapon(posmod(current_weapon_index - 1, weapons.size()))

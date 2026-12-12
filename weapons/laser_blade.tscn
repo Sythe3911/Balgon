@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://5r5ysee8jluv"]
+
+[ext_resource type="Script" uid="uid://cdjgl7dctibvr" path="res://weapons/laser_blade.gd" id="1_bnxhv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xjia2"]
+size = Vector2(48, 10)
+
+[node name="LaserBlade" type="Node2D" unique_id=990349119]
+script = ExtResource("1_bnxhv")
+base_damage = 25.0
+attack_cooldown = 0.35
+tags = Array[StringName]([&"laser", &"melee", &"AOE"])
+
+[node name="BladeVisual" type="ColorRect" parent="." unique_id=432991796]
+offset_left = 12.0
+offset_top = -2.0
+offset_right = 60.0
+offset_bottom = 2.0
+color = Color(0.1764706, 0.7490196, 0.92941177, 1)
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1074428810]
+collision_layer = 8
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1157529139]
+position = Vector2(36, 0)
+shape = SubResource("RectangleShape2D_xjia2")

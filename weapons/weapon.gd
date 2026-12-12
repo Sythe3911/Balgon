@@ -9,6 +9,7 @@ extends Node2D
 var cooldown_timer: float = 0.0
 var crit_chance: float = 0.1
 var crit_multiplier: float = 1.5
+var lock_aim: bool = false
 
 
 func _process(delta: float) -> void:

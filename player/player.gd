@@ -1,5 +1,8 @@
 extends CharacterBody2D
 
+signal health_changed(current: float, maximum: float)
+signal died
+
 @export_group("Movement")
 @export var max_speed: float = 260.0
 @export var acceleration: float = 1800.0
@@ -24,6 +27,10 @@ var default_sprite_pos_y: float
 @export_group("Weapons")
 @export var starting_weapons: Array[PackedScene] = []
 
+@export_group("Health")
+@export var max_health: float = 100.0
+@export var invincibility_time: float = 0.6
+
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var ceiling_check: RayCast2D = get_node_or_null("CeilingCheck")
@@ -32,6 +39,9 @@ var default_sprite_pos_y: float
 #states
 var is_dashing: bool = false
 var is_crouching: bool = false
+var health: float
+var invincible_timer: float = 0.0
+var is_dead: bool = false
 
 var weapons: Array[Weapon] = []
 var current_weapon_index: int = 0
@@ -43,6 +53,9 @@ var facing_dir: float = 1.0
 
 var default_sprite_scale_y: float
 
+func _enter_tree() -> void:
+	add_to_group("player")
+
 func _ready() -> void:
 	default_sprite_scale_y = sprite.scale.y
 	var capsule := collision_shape.shape as CapsuleShape2D
@@ -52,23 +65,31 @@ func _ready() -> void:
 	for scene in starting_weapons:
 		add_weapon(scene)
 	equip_weapon(0)
+	health = max_health
+	health_changed.emit.call_deferred(health, max_health)
 
 func _physics_process(delta: float) -> void:
-	# Update timersi
+	# Update timers
 	if dash_cooldown_timer > 0.0:
 		dash_cooldown_timer -= delta
-
+	
+	if invincible_timer > 0.0:
+		invincible_timer -= delta
+		sprite.modulate.a = 0.4 if fmod(invincible_timer, 0.2) < 0.1 else 1.0
+	else:
+		sprite.modulate.a = 1.0
+	
 	handle_weapon()
 	
 	var move_dir := Input.get_axis("move_left", "move_right")
 	if move_dir != 0.0:
 		facing_dir = sign(move_dir)
 		sprite.flip_h = facing_dir < 0.0
-
+	
 	# Start dash
 	if Input.is_action_just_pressed("dash") and dash_cooldown_timer <= 0.0 and not is_dashing and not is_crouching:
 		start_dash()
-
+	
 	# Handle active dash movement
 	if is_dashing:
 		dash_timer -= delta
@@ -91,7 +112,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("jump") and is_on_floor() and not blocked_above:
 		velocity.y = jump_velocity
 		set_crouch(false)
-
+	
 	# Horizontal movement
 	var current_max_speed := max_speed * (crouch_speed_multiplier if is_crouching else 1.0)
 	if move_dir != 0.0:
@@ -170,3 +191,24 @@ func _unhandled_input(event: InputEvent) -> void:
 		equip_weapon((current_weapon_index + 1) % weapons.size())
 	elif event.is_action_pressed("prev_weapon"):
 		equip_weapon(posmod(current_weapon_index - 1, weapons.size()))
+
+func take_damage(amount: float, _is_crit: bool) -> void:
+	if is_dead or invincible_timer > 0.0:
+		return
+	health = maxf(health - amount, 0.0)
+	health_changed.emit(health, max_health)
+	if health <= 0.0:
+		die()
+	else:
+		invincible_timer = invincibility_time
+
+func heal(amount: float) -> void:
+	if is_dead:
+		return
+	health = minf(health + amount, max_health)
+	health_changed.emit(health, max_health)
+
+func die() -> void:
+	is_dead = true
+	died.emit()
+	get_tree().reload_current_scene.call_deferred()

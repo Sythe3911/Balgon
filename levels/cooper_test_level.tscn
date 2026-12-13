@@ -2,9 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://b5fhtp471aq7s" path="res://player/player.tscn" id="1_k5mk3"]
 [ext_resource type="PackedScene" uid="uid://fdu2t8o2c7e6" path="res://test/test_dummy.tscn" id="2_ckcun"]
+[ext_resource type="PackedScene" uid="uid://ddg51wswefalp" path="res://test/test_spike.tscn" id="3_g1ues"]
+[ext_resource type="PackedScene" uid="uid://bqpt1m5qtffck" path="res://ui/hud.tscn" id="4_qddui"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xjia2"]
-size = Vector2(1871, 19)
+size = Vector2(2395, 19)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qddui"]
 size = Vector2(649, 75)
@@ -14,12 +16,12 @@ size = Vector2(649, 75)
 [node name="floor" type="StaticBody2D" parent="." unique_id=617994095]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="floor" unique_id=2115637457]
-position = Vector2(340.5, 586.5)
+position = Vector2(78.5, 586.5)
 shape = SubResource("RectangleShape2D_xjia2")
 
 [node name="Polygon2D" type="Polygon2D" parent="floor" unique_id=770960712]
-position = Vector2(-487.1065, 0.5)
-scale = Vector2(1.3801775, 1)
+position = Vector2(-978.81946, 0.5)
+scale = Vector2(1.7655325, 1)
 color = Color(0, 0, 0, 1)
 polygon = PackedVector2Array(-76, 576, -76, 596, 1276, 596, 1276, 576)
 
@@ -39,3 +41,8 @@ shape = SubResource("RectangleShape2D_qddui")
 
 [node name="TestDummy" parent="." unique_id=1579384996 instance=ExtResource("2_ckcun")]
 position = Vector2(-327, 544)
+
+[node name="TestSpike" parent="." unique_id=1762069001 instance=ExtResource("3_g1ues")]
+position = Vector2(-554, 549)
+
+[node name="HUD" parent="." unique_id=1419237706 instance=ExtResource("4_qddui")]

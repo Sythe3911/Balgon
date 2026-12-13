@@ -9,7 +9,7 @@ size = Vector2(48, 10)
 script = ExtResource("1_bnxhv")
 base_damage = 25.0
 attack_cooldown = 0.35
-tags = Array[StringName]([&"laser", &"melee", &"AOE"])
+tags = Array[StringName]([&"laser", &"melee", &"aoe"])
 
 [node name="BladeVisual" type="ColorRect" parent="." unique_id=432991796]
 offset_left = 12.0

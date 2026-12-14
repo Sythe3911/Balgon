@@ -26,6 +26,7 @@ var default_sprite_pos_y: float
 
 @export_group("Weapons")
 @export var starting_weapons: Array[PackedScene] = []
+@export var debug_mode: bool = false
 
 @export_group("Health")
 @export var max_health: float = 100.0
@@ -62,9 +63,10 @@ func _ready() -> void:
 	default_shape_height = capsule.height
 	default_shape_pos_y = collision_shape.position.y
 	default_sprite_pos_y = sprite.position.y
-	for scene in starting_weapons:
-		add_weapon(scene)
-	equip_weapon(0)
+	if debug_mode:
+		for scene in starting_weapons:
+			add_weapon(scene)
+		equip_weapon(0)
 	health = max_health
 	health_changed.emit.call_deferred(health, max_health)
 
@@ -182,9 +184,8 @@ func equip_weapon(index: int) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	# 1. If you have fewer than 2 weapons, or you're mid-swing, stop
-	# 2. If next_weapon was pressed: equip the next one (wrap around)
-	# 3. If prev_weapon was pressed: equip the previous one (wrap around)
+	if not debug_mode:
+		return
 	if weapons.size() < 2 or weapon.lock_aim:
 		return
 	if event.is_action_pressed("next_weapon"):
@@ -212,3 +213,11 @@ func die() -> void:
 	is_dead = true
 	died.emit()
 	get_tree().reload_current_scene.call_deferred()
+
+func give_weapon(scene: PackedScene) -> void:
+	for w in weapons:
+		w.queue_free()
+	weapons.clear()
+	weapon = null
+	add_weapon(scene)
+	equip_weapon(0)

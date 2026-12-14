@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://38vvilo1hfb6"]
+
+[ext_resource type="Script" uid="uid://v8gffym6s8xf" path="res://ui/weapon_pick.gd" id="1_4bhtv"]
+[ext_resource type="Script" uid="uid://b3h61tp2ku5dg" path="res://weapons/weapon_data.gd" id="2_rvn7o"]
+[ext_resource type="Resource" uid="uid://cksqpjllw362m" path="res://weapons/data/laser_pistol_data.tres" id="3_mad8u"]
+[ext_resource type="Resource" uid="uid://blwukfan8avn1" path="res://weapons/data/laser_blade_data.tres" id="4_yjub6"]
+
+[node name="WeaponPick" type="CanvasLayer" unique_id=1363306611]
+process_mode = 3
+script = ExtResource("1_4bhtv")
+weapon_pool = Array[ExtResource("2_rvn7o")]([ExtResource("3_mad8u"), ExtResource("4_yjub6")])
+
+[node name="Dim" type="ColorRect" parent="." unique_id=1801084736]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.627451)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1450939081]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1474943246]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="CenterContainer/VBoxContainer" unique_id=706152423]
+layout_mode = 2
+text = "Choose your weapon"
+horizontal_alignment = 1
+
+[node name="Choices" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=672396741]
+layout_mode = 2
+theme_override_constants/separation = 16

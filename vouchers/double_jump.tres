@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="VoucherData" format=3 uid="uid://cvffvwn2cl33"]
+
+[ext_resource type="Script" uid="uid://b1n18qwtgh57t" path="res://vouchers/voucher_data.gd" id="1_gkhbu"]
+
+[resource]
+script = ExtResource("1_gkhbu")
+id = &"double_jump"
+display_name = "Double Jump"
+description = "Jump again in midair."
+price = 5000
+metadata/_custom_type_script = "uid://b1n18qwtgh57t"

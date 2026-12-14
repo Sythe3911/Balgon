@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 signal health_changed(current: float, maximum: float)
 signal died
+signal money_changed(amount: int)
 
 @export_group("Movement")
 @export var max_speed: float = 260.0
@@ -10,6 +11,7 @@ signal died
 @export var jump_velocity: float = -420.0
 @export var max_fall_speed: float = 900.0
 @export var gravity: float = 980.0
+@export var max_air_jumps: int = 1
 
 @export_group("Dash")
 @export var dash_speed: float = 900.0
@@ -24,9 +26,11 @@ var default_shape_height: float
 var default_shape_pos_y: float
 var default_sprite_pos_y: float
 
-@export_group("Weapons")
+@export_group("Weapons/debug")
 @export var starting_weapons: Array[PackedScene] = []
 @export var debug_mode: bool = false
+@export var debug_vouchers: Array[StringName] = []
+@export var debug_money: int = 9223372036854775807
 
 @export_group("Health")
 @export var max_health: float = 100.0
@@ -43,6 +47,11 @@ var is_crouching: bool = false
 var health: float
 var invincible_timer: float = 0.0
 var is_dead: bool = false
+var air_jumps_left: int = 0
+
+var money: int = 0
+
+var vouchers: Array[StringName] = []
 
 var weapons: Array[Weapon] = []
 var current_weapon_index: int = 0
@@ -67,8 +76,12 @@ func _ready() -> void:
 		for scene in starting_weapons:
 			add_weapon(scene)
 		equip_weapon(0)
+		for id in debug_vouchers:
+			add_voucher(id)
+		money = debug_money
 	health = max_health
 	health_changed.emit.call_deferred(health, max_health)
+	money_changed.emit.call_deferred(money)
 
 func _physics_process(delta: float) -> void:
 	# Update timers
@@ -89,7 +102,7 @@ func _physics_process(delta: float) -> void:
 		sprite.flip_h = facing_dir < 0.0
 	
 	# Start dash
-	if Input.is_action_just_pressed("dash") and dash_cooldown_timer <= 0.0 and not is_dashing and not is_crouching:
+	if Input.is_action_just_pressed("dash") and dash_cooldown_timer <= 0.0 and not is_dashing and not is_crouching and has_voucher(&"dash"):
 		start_dash()
 	
 	# Handle active dash movement
@@ -110,10 +123,18 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y = min(velocity.y + gravity * delta, max_fall_speed)
 	
+	# Refill air jumps when standing on the ground
+	if is_on_floor():
+		air_jumps_left = max_air_jumps if has_voucher(&"double_jump") else 0
+
 	# Jump (prevent jumping while stuck under a low ceiling)
-	if Input.is_action_just_pressed("jump") and is_on_floor() and not blocked_above:
-		velocity.y = jump_velocity
-		set_crouch(false)
+	if Input.is_action_just_pressed("jump") and not blocked_above:
+		if is_on_floor():
+			velocity.y = jump_velocity
+			set_crouch(false)
+		elif air_jumps_left > 0:
+			velocity.y = jump_velocity
+			air_jumps_left -= 1
 	
 	# Horizontal movement
 	var current_max_speed := max_speed * (crouch_speed_multiplier if is_crouching else 1.0)
@@ -221,3 +242,22 @@ func give_weapon(scene: PackedScene) -> void:
 	weapon = null
 	add_weapon(scene)
 	equip_weapon(0)
+
+func add_voucher(id: StringName) -> void:
+	if has_voucher(id):
+		return
+	vouchers.append(id)
+
+func has_voucher(id: StringName) -> bool:
+	return id in vouchers
+
+func add_money(amount: int) -> void:
+	money += amount
+	money_changed.emit(money)
+
+func spend_money(amount: int) -> bool:
+	if amount > money:
+		return false
+	money -= amount
+	money_changed.emit(money)
+	return true

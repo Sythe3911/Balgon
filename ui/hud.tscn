@@ -15,3 +15,10 @@ offset_right = 236.0
 offset_bottom = 43.0
 theme_override_styles/fill = SubResource("StyleBoxFlat_xjia2")
 show_percentage = false
+
+[node name="MoneyLabel" type="Label" parent="." unique_id=905063832]
+offset_left = 16.0
+offset_top = 48.0
+offset_right = 56.0
+offset_bottom = 71.0
+text = "$0"

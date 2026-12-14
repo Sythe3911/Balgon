@@ -13,6 +13,7 @@ height = 78.0
 collision_layer = 2
 script = ExtResource("1_rkbax")
 starting_weapons = Array[PackedScene]([ExtResource("3_g1dw6"), ExtResource("3_yw30f")])
+debug_mode = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1785879723]
 shape = SubResource("CapsuleShape2D_xjia2")

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="VoucherData" format=3 uid="uid://cm87aa2i6kls0"]
+
+[ext_resource type="Script" uid="uid://b1n18qwtgh57t" path="res://vouchers/voucher_data.gd" id="1_le7r1"]
+
+[resource]
+script = ExtResource("1_le7r1")
+id = &"dash"
+display_name = "Dash"
+description = "Press tab to dash forward."
+price = 3000
+metadata/_custom_type_script = "uid://b1n18qwtgh57t"

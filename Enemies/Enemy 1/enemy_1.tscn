@@ -7,21 +7,19 @@
 radius = 63.0
 height = 126.0
 
-[node name="Enemy 1" type="Node2D" unique_id=326823318]
-
-[node name="Enemy 1" type="CharacterBody2D" parent="." unique_id=456350619]
+[node name="Enemy 1" type="CharacterBody2D" unique_id=456350619]
 script = ExtResource("1_djpfl")
 
-[node name="Sprite2D" type="Sprite2D" parent="Enemy 1" unique_id=450480900]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=450480900]
 texture = ExtResource("2_y6hir")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy 1" unique_id=2146430306]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2146430306]
 shape = SubResource("CapsuleShape2D_rdpgo")
 
-[node name="Detection" type="Area2D" parent="Enemy 1" unique_id=1278665475]
+[node name="Detection" type="Area2D" parent="." unique_id=1278665475]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy 1/Detection" unique_id=148477212]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Detection" unique_id=148477212]
 
-[node name="Attack" type="Area2D" parent="Enemy 1" unique_id=1526356855]
+[node name="Attack" type="Area2D" parent="." unique_id=1526356855]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy 1/Attack" unique_id=1592920776]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Attack" unique_id=1592920776]

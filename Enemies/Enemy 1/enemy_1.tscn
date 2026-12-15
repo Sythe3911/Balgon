@@ -7,7 +7,14 @@
 radius = 63.0
 height = 126.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_y6hir"]
+radius = 400.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rdpgo"]
+radius = 90.0
+
 [node name="Enemy 1" type="CharacterBody2D" unique_id=456350619]
+collision_layer = 4
 script = ExtResource("1_djpfl")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=450480900]
@@ -17,9 +24,15 @@ texture = ExtResource("2_y6hir")
 shape = SubResource("CapsuleShape2D_rdpgo")
 
 [node name="Detection" type="Area2D" parent="." unique_id=1278665475]
+collision_layer = 0
+collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Detection" unique_id=148477212]
+shape = SubResource("CircleShape2D_y6hir")
 
 [node name="Attack" type="Area2D" parent="." unique_id=1526356855]
+collision_layer = 16
+collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Attack" unique_id=1592920776]
+shape = SubResource("CircleShape2D_rdpgo")

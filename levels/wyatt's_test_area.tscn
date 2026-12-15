@@ -24,4 +24,4 @@ polygon = PackedVector2Array(488.8592, 410.97272, 897.0651, 409.48215, 1303, 408
 position = Vector2(544, 373)
 
 [node name="Enemy 1" parent="." unique_id=326823318 instance=ExtResource("2_6s2lc")]
-position = Vector2(791, 179)
+position = Vector2(1252, 338)

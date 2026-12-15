@@ -3,6 +3,7 @@ extends CharacterBody2D
 signal health_changed(current: float, maximum: float)
 signal died
 signal money_changed(amount: int)
+signal shield_changed(is_ready: bool)
 
 @export_group("Movement")
 @export var max_speed: float = 260.0
@@ -39,6 +40,10 @@ var default_sprite_pos_y: float
 @export var max_health: float = 100.0
 @export var invincibility_time: float = 0.6
 
+@export_group("Shield")
+@export var shield_reduction: float = 0.6
+@export var shield_regen_time: float = 5.0
+
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var ceiling_check: RayCast2D = get_node_or_null("CeilingCheck")
@@ -51,6 +56,8 @@ var health: float
 var invincible_timer: float = 0.0
 var is_dead: bool = false
 var air_jumps_left: int = 0
+var shield_ready: bool = false
+var time_since_hit: float = 0.0
 
 var money: int = 0
 
@@ -85,6 +92,7 @@ func _ready() -> void:
 	health = max_health
 	health_changed.emit.call_deferred(health, max_health)
 	money_changed.emit.call_deferred(money)
+	shield_changed.emit.call_deferred(shield_ready)
 
 func _physics_process(delta: float) -> void:
 	# Update timers
@@ -96,6 +104,10 @@ func _physics_process(delta: float) -> void:
 		sprite.modulate.a = 0.4 if fmod(invincible_timer, 0.2) < 0.1 else 1.0
 	else:
 		sprite.modulate.a = 1.0
+	
+	time_since_hit += delta
+	if has_voucher(&"shield") and not shield_ready and time_since_hit >= shield_regen_time:
+		set_shield(true)
 	
 	handle_weapon()
 	
@@ -223,6 +235,10 @@ func _unhandled_input(event: InputEvent) -> void:
 func take_damage(amount: float, _is_crit: bool) -> void:
 	if is_dead or invincible_timer > 0.0:
 		return
+	time_since_hit = 0.0
+	if shield_ready:
+		amount *= 1.0 - shield_reduction
+		set_shield(false)
 	health = maxf(health - amount, 0.0)
 	health_changed.emit(health, max_health)
 	if health <= 0.0:
@@ -253,6 +269,8 @@ func add_voucher(id: StringName) -> void:
 	if has_voucher(id):
 		return
 	vouchers.append(id)
+	if id == &"shield":
+		set_shield(true)
 
 func has_voucher(id: StringName) -> bool:
 	return id in vouchers
@@ -273,3 +291,7 @@ func open_debug_shop() -> void:
 		return
 	var shop = debug_shop_scene.instantiate()
 	get_tree().current_scene.add_child(shop)
+
+func set_shield(active: bool) -> void:
+	shield_ready = active
+	shield_changed.emit(shield_ready)

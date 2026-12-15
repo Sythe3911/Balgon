@@ -22,3 +22,11 @@ offset_top = 48.0
 offset_right = 56.0
 offset_bottom = 71.0
 text = "$0"
+
+[node name="ShieldLabel" type="Label" parent="." unique_id=1625510969]
+offset_left = 244.0
+offset_top = 16.0
+offset_right = 300.0
+offset_bottom = 39.0
+theme_override_colors/font_color = Color(0.1882353, 1, 1, 1)
+text = "SHIELD"

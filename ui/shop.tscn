@@ -1,11 +1,16 @@
 [gd_scene format=3 uid="uid://csf70jkvq6fnd"]
 
 [ext_resource type="Script" uid="uid://b56t5q0d50tjf" path="res://ui/shop.gd" id="1_foe6g"]
+[ext_resource type="Script" uid="uid://b1n18qwtgh57t" path="res://vouchers/voucher_data.gd" id="2_e4u7y"]
+[ext_resource type="Resource" uid="uid://cm87aa2i6kls0" path="res://vouchers/dash.tres" id="3_t603m"]
+[ext_resource type="Resource" uid="uid://cvffvwn2cl33" path="res://vouchers/double_jump.tres" id="4_67uj7"]
+[ext_resource type="Resource" uid="uid://l32g0vxk6qvd" path="res://vouchers/shield.tres" id="5_t603m"]
 
 [node name="Shop" type="CanvasLayer" unique_id=853052019]
 process_mode = 3
 layer = 10
 script = ExtResource("1_foe6g")
+voucher_pool = Array[ExtResource("2_e4u7y")]([ExtResource("3_t603m"), ExtResource("4_67uj7"), ExtResource("5_t603m")])
 
 [node name="Dim" type="ColorRect" parent="." unique_id=991705305]
 anchors_preset = 15

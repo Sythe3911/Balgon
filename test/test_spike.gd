@@ -1,6 +1,6 @@
 extends Area2D
 
-@export var damage: float = 15.0
+@export var damage: float = 50.0
 
 
 func _ready() -> void:

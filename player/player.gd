@@ -26,11 +26,14 @@ var default_shape_height: float
 var default_shape_pos_y: float
 var default_sprite_pos_y: float
 
-@export_group("Weapons/debug")
+@export_group("Weapons")
 @export var starting_weapons: Array[PackedScene] = []
+
+@export_group("Debug")
 @export var debug_mode: bool = false
 @export var debug_vouchers: Array[StringName] = []
-@export var debug_money: int = 9223372036854775807
+@export var debug_money: int = 200000
+@export var debug_shop_scene: PackedScene
 
 @export_group("Health")
 @export var max_health: float = 100.0
@@ -207,6 +210,9 @@ func equip_weapon(index: int) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not debug_mode:
 		return
+	if event.is_action_pressed("open_shop"):
+		open_debug_shop()
+		return
 	if weapons.size() < 2 or weapon.lock_aim:
 		return
 	if event.is_action_pressed("next_weapon"):
@@ -261,3 +267,9 @@ func spend_money(amount: int) -> bool:
 	money -= amount
 	money_changed.emit(money)
 	return true
+
+func open_debug_shop() -> void:
+	if debug_shop_scene == null:
+		return
+	var shop = debug_shop_scene.instantiate()
+	get_tree().current_scene.add_child(shop)

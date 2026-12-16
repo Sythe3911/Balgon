@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dfhcuslohg4pn"]
+
+[ext_resource type="Script" uid="uid://rk7ngq42pjwj" path="res://level_parts/level_exit.gd" id="1_mn7iy"]
+[ext_resource type="PackedScene" uid="uid://csf70jkvq6fnd" path="res://ui/shop.tscn" id="2_mn3h7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xjia2"]
+size = Vector2(40, 80)
+
+[node name="LevelExit" type="Area2D" unique_id=737120702]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_mn7iy")
+shop_scene = ExtResource("2_mn3h7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=550938836]
+shape = SubResource("RectangleShape2D_xjia2")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1005551057]
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+offset_bottom = 40.0
+color = Color(0.003921569, 0.7294118, 0.023529412, 1)

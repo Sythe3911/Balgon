@@ -59,10 +59,6 @@ var air_jumps_left: int = 0
 var shield_ready: bool = false
 var time_since_hit: float = 0.0
 
-var money: int = 0
-
-var vouchers: Array[StringName] = []
-
 var weapons: Array[Weapon] = []
 var current_weapon_index: int = 0
 var weapon: Weapon
@@ -82,16 +78,24 @@ func _ready() -> void:
 	default_shape_height = capsule.height
 	default_shape_pos_y = collision_shape.position.y
 	default_sprite_pos_y = sprite.position.y
+	if not RunState.started:
+		RunState.started = true
+		if debug_mode:
+			RunState.money = debug_money
+			for id in debug_vouchers:
+				add_voucher(id)
+	
 	if debug_mode:
 		for scene in starting_weapons:
 			add_weapon(scene)
 		equip_weapon(0)
-		for id in debug_vouchers:
-			add_voucher(id)
-		money = debug_money
+	elif RunState.weapon != null:
+		give_weapon(RunState.weapon.scene)
+
+	shield_ready = has_voucher(&"shield")
 	health = max_health
 	health_changed.emit.call_deferred(health, max_health)
-	money_changed.emit.call_deferred(money)
+	money_changed.emit.call_deferred(RunState.money)
 	shield_changed.emit.call_deferred(shield_ready)
 
 func _physics_process(delta: float) -> void:
@@ -255,6 +259,7 @@ func heal(amount: float) -> void:
 func die() -> void:
 	is_dead = true
 	died.emit()
+	RunState.reset()
 	get_tree().reload_current_scene.call_deferred()
 
 func give_weapon(scene: PackedScene) -> void:
@@ -268,22 +273,22 @@ func give_weapon(scene: PackedScene) -> void:
 func add_voucher(id: StringName) -> void:
 	if has_voucher(id):
 		return
-	vouchers.append(id)
+	RunState.vouchers.append(id)
 	if id == &"shield":
 		set_shield(true)
 
 func has_voucher(id: StringName) -> bool:
-	return id in vouchers
+	return id in RunState.vouchers
 
 func add_money(amount: int) -> void:
-	money += amount
-	money_changed.emit(money)
+	RunState.money += amount
+	money_changed.emit(RunState.money)
 
 func spend_money(amount: int) -> bool:
-	if amount > money:
+	if amount > RunState.money:
 		return false
-	money -= amount
-	money_changed.emit(money)
+	RunState.money -= amount
+	money_changed.emit(RunState.money)
 	return true
 
 func open_debug_shop() -> void:

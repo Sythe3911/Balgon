@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://ddg51wswefalp" path="res://test/test_spike.tscn" id="3_g1ues"]
 [ext_resource type="PackedScene" uid="uid://bqpt1m5qtffck" path="res://ui/hud.tscn" id="4_qddui"]
 [ext_resource type="PackedScene" uid="uid://38vvilo1hfb6" path="res://ui/weapon_pick.tscn" id="5_pagw8"]
+[ext_resource type="PackedScene" uid="uid://dfhcuslohg4pn" path="res://level_parts/level_exit.tscn" id="6_g8038"]
+[ext_resource type="PackedScene" uid="uid://ckaftpxb5gy7s" path="res://levels/cooper_test_level_2.tscn" id="7_o1yo1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xjia2"]
 size = Vector2(2395, 19)
@@ -28,6 +30,7 @@ polygon = PackedVector2Array(-76, 576, -76, 596, 1276, 596, 1276, 576)
 
 [node name="Player" parent="." unique_id=142204675 instance=ExtResource("1_k5mk3")]
 position = Vector2(124, 536)
+debug_mode = false
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1712225569]
 
@@ -49,3 +52,7 @@ position = Vector2(-554, 549)
 [node name="HUD" parent="." unique_id=1419237706 instance=ExtResource("4_qddui")]
 
 [node name="WeaponPick" parent="." unique_id=1363306611 instance=ExtResource("5_pagw8")]
+
+[node name="LevelExit" parent="." unique_id=737120702 instance=ExtResource("6_g8038")]
+position = Vector2(-1026, 535)
+next_level = ExtResource("7_o1yo1")

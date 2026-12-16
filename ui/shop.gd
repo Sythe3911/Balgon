@@ -8,6 +8,7 @@ signal closed
 @onready var money_label: Label = $CenterContainer/VBoxContainer/MoneyLabel
 @onready var offers: HBoxContainer = $CenterContainer/VBoxContainer/Offers
 @onready var leave_button: Button = $CenterContainer/VBoxContainer/LeaveButton
+@onready var title_label: Label = $CenterContainer/VBoxContainer/Title
 
 var player
 var offer_buttons: Dictionary[Button, VoucherData] = {}
@@ -51,12 +52,15 @@ func _on_buy_pressed(button: Button) -> void:
 	_refresh()
 
 func _refresh() -> void:
-	money_label.text = "You have $" + str(player.money)
+	money_label.text = "You have $" + str(RunState.money)
 	for button in offer_buttons:
 		var voucher := offer_buttons[button]
-		button.disabled = player.money < voucher.price
+		button.disabled = RunState.money < voucher.price
 
 func _on_leave_pressed() -> void:
 	get_tree().paused = false
 	closed.emit()
 	queue_free()
+
+func set_title(text: String) -> void:
+	title_label.text = text

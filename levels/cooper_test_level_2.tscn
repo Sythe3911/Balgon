@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://ckaftpxb5gy7s"]
+
+[ext_resource type="PackedScene" uid="uid://b5fhtp471aq7s" path="res://player/player.tscn" id="1_3xn02"]
+[ext_resource type="PackedScene" uid="uid://fdu2t8o2c7e6" path="res://test/test_dummy.tscn" id="2_ycmks"]
+[ext_resource type="PackedScene" uid="uid://ddg51wswefalp" path="res://test/test_spike.tscn" id="3_3lhmw"]
+[ext_resource type="PackedScene" uid="uid://bqpt1m5qtffck" path="res://ui/hud.tscn" id="4_jqdr3"]
+[ext_resource type="PackedScene" uid="uid://38vvilo1hfb6" path="res://ui/weapon_pick.tscn" id="5_ynioh"]
+[ext_resource type="PackedScene" uid="uid://dfhcuslohg4pn" path="res://level_parts/level_exit.tscn" id="6_ycmks"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xjia2"]
+size = Vector2(2395, 19)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qddui"]
+size = Vector2(649, 75)
+
+[node name="cooper_test_level" type="Node2D" unique_id=1242937258]
+
+[node name="floor" type="StaticBody2D" parent="." unique_id=617994095]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="floor" unique_id=2115637457]
+position = Vector2(78.5, 586.5)
+shape = SubResource("RectangleShape2D_xjia2")
+
+[node name="Polygon2D" type="Polygon2D" parent="floor" unique_id=770960712]
+position = Vector2(-978.81946, 0.5)
+scale = Vector2(1.7655325, 1)
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(-76, 576, -76, 596, 1276, 596, 1276, 576)
+
+[node name="Player" parent="." unique_id=142204675 instance=ExtResource("1_3xn02")]
+position = Vector2(124, 536)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1712225569]
+
+[node name="Polygon2D" type="Polygon2D" parent="StaticBody2D" unique_id=1429368370]
+position = Vector2(-20, -47)
+polygon = PackedVector2Array(644, 503, 1287, 596, 1297, 521, 654, 429)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1101085289]
+position = Vector2(950.0001, 465.00003)
+rotation = 0.14137167
+shape = SubResource("RectangleShape2D_qddui")
+
+[node name="TestDummy" parent="." unique_id=1579384996 instance=ExtResource("2_ycmks")]
+position = Vector2(-327, 544)
+
+[node name="TestSpike" parent="." unique_id=1762069001 instance=ExtResource("3_3lhmw")]
+position = Vector2(-554, 549)
+
+[node name="HUD" parent="." unique_id=1419237706 instance=ExtResource("4_jqdr3")]
+
+[node name="WeaponPick" parent="." unique_id=1363306611 instance=ExtResource("5_ynioh")]
+
+[node name="LevelExit" parent="." unique_id=737120702 instance=ExtResource("6_ycmks")]
+position = Vector2(-1052, 536)

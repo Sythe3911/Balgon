@@ -7,4 +7,5 @@ script = ExtResource("1_uuupq")
 id = &"shield"
 display_name = "Shield"
 description = "Your first hit is reduced by 60%. Recharges after 5 seconds without taking damage."
+price = 2000
 metadata/_custom_type_script = "uid://b1n18qwtgh57t"

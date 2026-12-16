@@ -6,6 +6,9 @@ extends CanvasLayer
 @onready var choices: HBoxContainer = $CenterContainer/VBoxContainer/Choices
 
 func _ready() -> void:
+	if RunState.weapon != null:
+		queue_free()
+		return
 	get_tree().paused = true
 	var options := weapon_pool.duplicate()
 	options.shuffle()
@@ -22,6 +25,7 @@ func _make_button(data: WeaponData) -> void:
 	choices.add_child(button)
 
 func _on_choice_pressed(data: WeaponData) -> void:
+	RunState.weapon = data
 	var player = get_tree().get_first_node_in_group("player")
 	if player != null:
 		player.give_weapon(data.scene)

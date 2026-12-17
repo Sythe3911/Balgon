@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://d23t5u33rrypb"]
+
+[ext_resource type="Script" uid="uid://bntejxsehx2fu" path="res://weapons/missile_glove.gd" id="1_pxy3i"]
+[ext_resource type="PackedScene" uid="uid://bdal4vp8sa80f" path="res://weapons/missile.tscn" id="2_c6o4r"]
+
+[node name="MissileGlove" type="Node2D" unique_id=2102365606]
+script = ExtResource("1_pxy3i")
+missile_scene = ExtResource("2_c6o4r")
+base_damage = 20.0
+attack_cooldown = 0.6
+tags = Array[StringName]([&"ranged", &"aoe"])
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1987968324]
+offset_top = -7.0
+offset_right = 14.0
+offset_bottom = 7.0
+color = Color(0.34101894, 7.069204e-07, 1.2032687e-07, 1)
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=1885097289]
+position = Vector2(14, 0)

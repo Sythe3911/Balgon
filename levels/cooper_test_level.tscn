@@ -30,7 +30,6 @@ polygon = PackedVector2Array(-76, 576, -76, 596, 1276, 596, 1276, 576)
 
 [node name="Player" parent="." unique_id=142204675 instance=ExtResource("1_k5mk3")]
 position = Vector2(124, 536)
-debug_mode = false
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1712225569]
 
@@ -56,3 +55,9 @@ position = Vector2(-554, 549)
 [node name="LevelExit" parent="." unique_id=737120702 instance=ExtResource("6_g8038")]
 position = Vector2(-1026, 535)
 next_level = ExtResource("7_o1yo1")
+
+[node name="TestDummy2" parent="." unique_id=227941432 instance=ExtResource("2_ckcun")]
+position = Vector2(-328, 475)
+
+[node name="TestDummy3" parent="." unique_id=1152402317 instance=ExtResource("2_ckcun")]
+position = Vector2(602, 183)

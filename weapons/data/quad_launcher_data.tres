@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://ukckjkno5n4y"]
+
+[ext_resource type="PackedScene" uid="uid://c2cghguliu518" path="res://weapons/quad_launcher.tscn" id="1_4lg5u"]
+[ext_resource type="Script" uid="uid://b3h61tp2ku5dg" path="res://weapons/weapon_data.gd" id="1_6nus3"]
+
+[resource]
+script = ExtResource("1_6nus3")
+display_name = "Quad Launcher"
+description = "Fires a block of four missiles at once."
+scene = ExtResource("1_4lg5u")
+metadata/_custom_type_script = "uid://b3h61tp2ku5dg"

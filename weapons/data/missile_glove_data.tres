@@ -6,6 +6,6 @@
 [resource]
 script = ExtResource("1_53crg")
 display_name = "Missile Glove"
-description = "Fires missiled that home in on enemies."
+description = "Fires missiles that home in on enemies."
 scene = ExtResource("1_0c0g1")
 metadata/_custom_type_script = "uid://b3h61tp2ku5dg"

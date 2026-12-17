@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://c2cghguliu518"]
+
+[ext_resource type="Script" uid="uid://bdjxwh3skpkwq" path="res://weapons/quad_launcher.gd" id="1_m3p88"]
+[ext_resource type="PackedScene" uid="uid://bdal4vp8sa80f" path="res://weapons/missile.tscn" id="2_gihsl"]
+
+[node name="QuadLauncher" type="Node2D" unique_id=77635049]
+script = ExtResource("1_m3p88")
+side_spacing = 15.0
+back_spacing = 30.0
+missile_scene = ExtResource("2_gihsl")
+missile_speed = 650.0
+homing = false
+explosion_radius = 40.0
+base_damage = 12.0
+attack_cooldown = 1.0
+tags = Array[StringName]([&"ranged", &"aoe"])
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=363950587]
+offset_top = -5.0
+offset_right = 22.0
+offset_bottom = 5.0
+color = Color(0.34407577, 0.34407574, 0.34407574, 1)
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=715535071]
+position = Vector2(22, 0)

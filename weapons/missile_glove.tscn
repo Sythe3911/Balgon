@@ -6,8 +6,12 @@
 [node name="MissileGlove" type="Node2D" unique_id=2102365606]
 script = ExtResource("1_pxy3i")
 missile_scene = ExtResource("2_c6o4r")
+missile_speed = null
+turn_speed = null
+explosion_radius = null
 base_damage = 20.0
 attack_cooldown = 0.6
+can_crit = null
 tags = Array[StringName]([&"ranged", &"aoe"])
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1987968324]

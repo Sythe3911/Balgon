@@ -1,4 +1,4 @@
-class_name Missle
+class_name Missile
 extends Area2D
 
 var direction: Vector2 = Vector2.RIGHT
@@ -14,6 +14,7 @@ var explosion_radius: float = 48.0
 var target: Node2D = null
 var retarget_interval: float = 0.1
 var retarget_timer: float = 0.0
+var exploded: bool = false
 
 func _ready() -> void:
 	rotation = direction.angle()
@@ -47,6 +48,9 @@ func _on_body_entered(body: Node2D) -> void:
 	_explode(body)
 
 func _explode(direct_hit: Node2D) -> void:
+	if exploded:
+		return
+	exploded = true
 	var already_hit: Array[Node2D] = []
 	if direct_hit != null and direct_hit.has_method("take_damage"):
 		direct_hit.take_damage(damage, is_crit)

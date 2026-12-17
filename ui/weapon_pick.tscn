@@ -5,11 +5,12 @@
 [ext_resource type="Resource" uid="uid://cksqpjllw362m" path="res://weapons/data/laser_pistol_data.tres" id="3_mad8u"]
 [ext_resource type="Resource" uid="uid://blwukfan8avn1" path="res://weapons/data/laser_blade_data.tres" id="4_yjub6"]
 [ext_resource type="Resource" uid="uid://dmwujpbyymcn8" path="res://weapons/data/missile_glove_data.tres" id="5_mad8u"]
+[ext_resource type="Resource" uid="uid://ukckjkno5n4y" path="res://weapons/data/quad_launcher_data.tres" id="6_yjub6"]
 
 [node name="WeaponPick" type="CanvasLayer" unique_id=1363306611]
 process_mode = 3
 script = ExtResource("1_4bhtv")
-weapon_pool = Array[ExtResource("2_rvn7o")]([ExtResource("3_mad8u"), ExtResource("4_yjub6"), ExtResource("5_mad8u")])
+weapon_pool = Array[ExtResource("2_rvn7o")]([ExtResource("3_mad8u"), ExtResource("4_yjub6"), ExtResource("5_mad8u"), ExtResource("6_yjub6")])
 
 [node name="Dim" type="ColorRect" parent="." unique_id=1801084736]
 anchors_preset = 15

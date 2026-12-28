@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://c7kjbmeg0qyns"]
+
+[ext_resource type="Script" uid="uid://tnkj3yutrepq" path="res://upgrades/upgrade_data.gd" id="1_1fd8r"]
+
+[resource]
+script = ExtResource("1_1fd8r")
+required_tag = &"laser"
+id = &"laser_damage"
+display_name = "Laser Lens"
+description = "Laser weapons deal 10% more damage."
+price = 1500
+metadata/_custom_type_script = "uid://tnkj3yutrepq"

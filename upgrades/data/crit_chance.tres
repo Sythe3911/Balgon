@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://djj1cy1kvqseb"]
+
+[ext_resource type="Script" uid="uid://tnkj3yutrepq" path="res://upgrades/upgrade_data.gd" id="1_xllah"]
+
+[resource]
+script = ExtResource("1_xllah")
+stat = 1
+amount = 0.2
+id = &"crit_chance"
+display_name = "Targeting Chip"
+description = "Adds 20% critical hit chance."
+price = 4000
+rarity = 2
+metadata/_custom_type_script = "uid://tnkj3yutrepq"

@@ -12,7 +12,7 @@ extends Weapon
 func fire_missile(direction: Vector2, offset: Vector2 = Vector2.ZERO) -> void:
 	var missile := missile_scene.instantiate() as Missile
 	missile.direction = direction
-	missile.speed = missile_speed
+	missile.speed = boosted_speed(missile_speed)
 	missile.homing = homing
 	missile.turn_speed = turn_speed
 	missile.explosion_radius = explosion_radius

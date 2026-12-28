@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://wnqkn2dpf1l1"]
+
+[ext_resource type="Script" uid="uid://tnkj3yutrepq" path="res://upgrades/upgrade_data.gd" id="1_05fjn"]
+
+[resource]
+script = ExtResource("1_05fjn")
+stat = 4
+amount = 0.15
+id = &"move_speed"
+display_name = "Servo Boots"
+description = "Move 15% faster."
+price = 1500
+metadata/_custom_type_script = "uid://tnkj3yutrepq"

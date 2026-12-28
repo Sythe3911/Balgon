@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://bbw3p2xyr2ee2"]
+
+[ext_resource type="Script" uid="uid://tnkj3yutrepq" path="res://upgrades/upgrade_data.gd" id="1_wkp6q"]
+
+[resource]
+script = ExtResource("1_wkp6q")
+stat = 3
+amount = 0.2
+id = &"max_health"
+display_name = "Reinforced Suit"
+description = "Increase max health by 20%."
+price = 1500
+metadata/_custom_type_script = "uid://tnkj3yutrepq"

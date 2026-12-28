@@ -84,47 +84,36 @@ func _ready() -> void:
 			RunState.money = debug_money
 			for id in debug_vouchers:
 				add_voucher(id)
-	
 	if debug_mode:
 		for scene in starting_weapons:
 			add_weapon(scene)
 		equip_weapon(0)
 	elif RunState.weapon != null:
 		give_weapon(RunState.weapon.scene)
-
 	shield_ready = has_voucher(&"shield")
-	health = max_health
-	health_changed.emit.call_deferred(health, max_health)
+	health = get_max_health()
+	health_changed.emit.call_deferred(health, get_max_health())
 	money_changed.emit.call_deferred(RunState.money)
 	shield_changed.emit.call_deferred(shield_ready)
 
 func _physics_process(delta: float) -> void:
-	# Update timers
 	if dash_cooldown_timer > 0.0:
 		dash_cooldown_timer -= delta
-	
 	if invincible_timer > 0.0:
 		invincible_timer -= delta
 		sprite.modulate.a = 0.4 if fmod(invincible_timer, 0.2) < 0.1 else 1.0
 	else:
 		sprite.modulate.a = 1.0
-	
 	time_since_hit += delta
 	if has_voucher(&"shield") and not shield_ready and time_since_hit >= shield_regen_time:
 		set_shield(true)
-	
 	handle_weapon()
-	
 	var move_dir := Input.get_axis("move_left", "move_right")
 	if move_dir != 0.0:
 		facing_dir = sign(move_dir)
 		sprite.flip_h = facing_dir < 0.0
-	
-	# Start dash
 	if Input.is_action_just_pressed("dash") and dash_cooldown_timer <= 0.0 and not is_dashing and not is_crouching and has_voucher(&"dash"):
 		start_dash()
-	
-	# Handle active dash movement
 	if is_dashing:
 		dash_timer -= delta
 		velocity = Vector2(dash_dir * dash_speed, 0.0)
@@ -132,21 +121,13 @@ func _physics_process(delta: float) -> void:
 			is_dashing = false
 		move_and_slide()
 		return
-	
-	# Handle crouch state
 	var wants_crouch := Input.is_action_pressed("crouch")
 	var blocked_above := ceiling_check != null and ceiling_check.is_colliding()
 	set_crouch(wants_crouch or (is_crouching and blocked_above))
-	
-	# Gravity
 	if not is_on_floor():
 		velocity.y = min(velocity.y + gravity * delta, max_fall_speed)
-	
-	# Refill air jumps when standing on the ground
 	if is_on_floor():
 		air_jumps_left = max_air_jumps if has_voucher(&"double_jump") else 0
-
-	# Jump (prevent jumping while stuck under a low ceiling)
 	if Input.is_action_just_pressed("jump") and not blocked_above:
 		if is_on_floor():
 			velocity.y = jump_velocity
@@ -154,9 +135,10 @@ func _physics_process(delta: float) -> void:
 		elif air_jumps_left > 0:
 			velocity.y = jump_velocity
 			air_jumps_left -= 1
-	
+
 	# Horizontal movement
 	var current_max_speed := max_speed * (crouch_speed_multiplier if is_crouching else 1.0)
+	current_max_speed *= 1.0 + RunState.get_bonus(UpgradeData.Stat.MOVE_SPEED)
 	if move_dir != 0.0:
 		velocity.x = move_toward(velocity.x, move_dir * current_max_speed, acceleration * delta)
 	else:
@@ -244,7 +226,7 @@ func take_damage(amount: float, _is_crit: bool) -> void:
 		amount *= 1.0 - shield_reduction
 		set_shield(false)
 	health = maxf(health - amount, 0.0)
-	health_changed.emit(health, max_health)
+	health_changed.emit(health, get_max_health())
 	if health <= 0.0:
 		die()
 	else:
@@ -253,8 +235,8 @@ func take_damage(amount: float, _is_crit: bool) -> void:
 func heal(amount: float) -> void:
 	if is_dead:
 		return
-	health = minf(health + amount, max_health)
-	health_changed.emit(health, max_health)
+	health = minf(health + amount, get_max_health())
+	health_changed.emit(health, get_max_health())
 
 func die() -> void:
 	is_dead = true
@@ -300,3 +282,20 @@ func open_debug_shop() -> void:
 func set_shield(active: bool) -> void:
 	shield_ready = active
 	shield_changed.emit(shield_ready)
+
+func get_max_health() -> float:
+	return max_health * (1.0 + RunState.get_bonus(UpgradeData.Stat.MAX_HEALTH))
+
+
+func add_upgrade(upgrade: UpgradeData) -> void:
+	RunState.upgrades.append(upgrade)
+	health_changed.emit(health, get_max_health())
+
+
+func sell_upgrade(upgrade: UpgradeData) -> void:
+	if upgrade not in RunState.upgrades:
+		return
+	RunState.upgrades.erase(upgrade)
+	add_money(upgrade.sell_value())
+	health = minf(health, get_max_health())
+	health_changed.emit(health, get_max_health())

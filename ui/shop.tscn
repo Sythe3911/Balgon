@@ -5,12 +5,21 @@
 [ext_resource type="Resource" uid="uid://cm87aa2i6kls0" path="res://vouchers/dash.tres" id="3_t603m"]
 [ext_resource type="Resource" uid="uid://cvffvwn2cl33" path="res://vouchers/double_jump.tres" id="4_67uj7"]
 [ext_resource type="Resource" uid="uid://l32g0vxk6qvd" path="res://vouchers/shield.tres" id="5_t603m"]
+[ext_resource type="Script" uid="uid://tnkj3yutrepq" path="res://upgrades/upgrade_data.gd" id="6_6c2nj"]
+[ext_resource type="Resource" uid="uid://cmbqr1n6bc0bs" path="res://upgrades/data/aoe_damage.tres" id="7_8o2f1"]
+[ext_resource type="Resource" uid="uid://djj1cy1kvqseb" path="res://upgrades/data/crit_chance.tres" id="8_7hq0p"]
+[ext_resource type="Resource" uid="uid://coai60weuyphd" path="res://upgrades/data/crit_damage.tres" id="9_66bym"]
+[ext_resource type="Resource" uid="uid://c7kjbmeg0qyns" path="res://upgrades/data/laser_damage.tres" id="10_kele8"]
+[ext_resource type="Resource" uid="uid://bbw3p2xyr2ee2" path="res://upgrades/data/max_health.tres" id="11_kprqs"]
+[ext_resource type="Resource" uid="uid://wnqkn2dpf1l1" path="res://upgrades/data/move_speed.tres" id="12_l0c50"]
+[ext_resource type="Resource" uid="uid://cwdlo3ikdijpn" path="res://upgrades/data/projectile_speed.tres" id="13_wuled"]
 
 [node name="Shop" type="CanvasLayer" unique_id=853052019]
 process_mode = 3
 layer = 10
 script = ExtResource("1_foe6g")
 voucher_pool = Array[ExtResource("2_e4u7y")]([ExtResource("3_t603m"), ExtResource("4_67uj7"), ExtResource("5_t603m")])
+upgrade_pool = Array[ExtResource("6_6c2nj")]([ExtResource("7_8o2f1"), ExtResource("8_7hq0p"), ExtResource("9_66bym"), ExtResource("10_kele8"), ExtResource("11_kprqs"), ExtResource("12_l0c50"), ExtResource("13_wuled")])
 
 [node name="Dim" type="ColorRect" parent="." unique_id=991705305]
 anchors_preset = 15
@@ -41,15 +50,47 @@ layout_mode = 2
 text = "$0"
 horizontal_alignment = 1
 
-[node name="VoucherCard" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1201608091]
+[node name="MainRow" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=1979142319]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 48
+
+[node name="VoucherColumn" type="VBoxContainer" parent="CenterContainer/VBoxContainer/MainRow" unique_id=1151631392]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="VoucherCard" type="Button" parent="CenterContainer/VBoxContainer/MainRow/VoucherColumn" unique_id=1201608091]
 custom_minimum_size = Vector2(220, 160)
 layout_mode = 2
 size_flags_horizontal = 4
 autowrap_mode = 3
 
-[node name="RevealButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=26252538]
+[node name="RevealButton" type="Button" parent="CenterContainer/VBoxContainer/MainRow/VoucherColumn" unique_id=26252538]
 layout_mode = 2
 size_flags_horizontal = 4
+
+[node name="UpgradeColumn" type="VBoxContainer" parent="CenterContainer/VBoxContainer/MainRow" unique_id=1470299083]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Offers" type="HBoxContainer" parent="CenterContainer/VBoxContainer/MainRow/UpgradeColumn" unique_id=714248598]
+custom_minimum_size = Vector2(692, 160)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="RerollButton" type="Button" parent="CenterContainer/VBoxContainer/MainRow/UpgradeColumn" unique_id=198600312]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="OwnedLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=603846897]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="Owned" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=177651552]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 12
 
 [node name="LeaveButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=243114363]
 layout_mode = 2

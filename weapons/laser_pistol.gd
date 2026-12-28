@@ -9,7 +9,7 @@ extends Weapon
 func attack(aim_dir: Vector2) -> void:
 	var bolt := bolt_scene.instantiate() as LaserBolt
 	bolt.direction = aim_dir
-	bolt.speed = projectile_speed
+	bolt.speed = boosted_speed(projectile_speed)
 	bolt.global_position = muzzle.global_position
 	var dmg := roll_damage()
 	bolt.damage = dmg["amount"]

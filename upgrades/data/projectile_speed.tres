@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UpgradeData" format=3 uid="uid://cwdlo3ikdijpn"]
+
+[ext_resource type="Script" uid="uid://tnkj3yutrepq" path="res://upgrades/upgrade_data.gd" id="1_rermb"]
+
+[resource]
+script = ExtResource("1_rermb")
+stat = 5
+amount = 0.3
+id = &"projectile_speed"
+display_name = "Railgun Coils"
+description = "Projectiles fly 30% faster."
+price = 1500
+metadata/_custom_type_script = "uid://tnkj3yutrepq"

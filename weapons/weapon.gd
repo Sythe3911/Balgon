@@ -26,20 +26,21 @@ func try_attack(aim_dir: Vector2) -> void:
 
 
 func attack(aim_dir: Vector2) -> void:
-	# Left empty on purpose. Each weapon writes its own version.
 	pass
 
 
 func roll_damage() -> Dictionary:
-	# Start with base damage, not a crit
-	# Maybe make it a crit
-	# Return both values
-	var amount := base_damage
+	var amount := base_damage * (1.0 + RunState.get_bonus(UpgradeData.Stat.DAMAGE, tags))
 	var is_crit := false
-	if can_crit and randf() < crit_chance:
-		amount *= crit_multiplier
+	var total_crit_chance := crit_chance + RunState.get_bonus(UpgradeData.Stat.CRIT_CHANCE)
+	if can_crit and randf() < total_crit_chance:
+		amount *= crit_multiplier + RunState.get_bonus(UpgradeData.Stat.CRIT_DAMAGE)
 		is_crit = true
 	return {"amount": amount, "is_crit": is_crit}
+
+
+func boosted_speed(base_speed: float) -> float:
+	return base_speed * (1.0 + RunState.get_bonus(UpgradeData.Stat.PROJECTILE_SPEED))
 
 
 func has_tag(tag: StringName) -> bool:
